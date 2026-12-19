@@ -1,8 +1,8 @@
 ---
 name: ui-consistency
-description: Maintain project-specific UI consistency across developers and coding agents. Use for creating or modifying screens, components, layouts, styles, themes, interaction states, responsive behavior, accessibility, or reviewing frontend diffs; auditing existing design conventions; initializing a design system in a new project; or synchronizing design documentation after approved changes. Adapt to web, mobile and desktop frameworks without imposing a visual style or component library. Reuse existing primitives and tokens, identify evidence-backed inconsistencies, and validate changes using available project tooling. Do not use for unrelated backend-only work.
+description: Maintain project-specific UI consistency across developers and coding agents. Use for creating or modifying screens, components, layouts, styles, themes, interaction states, responsive behavior, accessibility, or reviewing frontend diffs; auditing existing design conventions; initializing a design system in a new project; synchronizing design documentation after approved changes; or an explicitly requested partial or complete redesign of an existing UI. Adapt to web, mobile and desktop frameworks without imposing a visual style or component library. Reuse existing primitives and tokens, identify evidence-backed inconsistencies, and validate changes using available project tooling. Do not use for unrelated backend-only work.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 # UI consistency
 
@@ -13,11 +13,11 @@ Use this skill with Codex, Claude Code or OpenCode. See [installation and invoca
 - Visual inspection: optional; use existing browser, simulator, screenshots or stories when available and authorized. Never require new tools or claim visual verification without performing it.
 - AGENTS.md and CLAUDE.md integration: propose a patch, never create or modify either instruction file without explicit approval for that integration. In AUDIT, keep integration proposals in the response only.
 - No required dependencies, connectors, network access or framework. Keep project-specific decisions in the repository, not this skill.
-- Playwright, Storybook and MCP tools are optional; use them only when available, relevant and authorized.
+- Discover relevant existing preview and MCP tools when useful; visual analysis remains optional. Never install dependencies, configure MCP servers or introduce tooling without explicit user approval.
 
 ## Start every task
 1. Identify repository root, affected app/package and applicable instructions, including AGENTS.md, CLAUDE.md and nested instructions where present. Inspect existing working changes; preserve unrelated edits. In monorepos, distinguish shared system from app-specific overrides.
-2. Locate DESIGN.md (or equivalent established design documentation), token/theme sources, shared components, representative screens and relevant tests. Read only the relevant scope. Do not assume a particular directory structure or framework.
+2. Locate DESIGN.md (or equivalent established design documentation), token/theme sources, shared components, representative screens and relevant tests. Check for DESIGN.next.md and UI-MIGRATION.md to identify proposals or active migrations. Read only the relevant scope. Do not assume a particular directory structure or framework.
 3. Resolve conflicts: follow explicit authorized task requirements and repository instructions; use approved design documentation for intended conventions and code for actual implementation. Report drift rather than silently treating either as correct. Ask only when a consequential choice cannot be resolved from evidence.
 4. Select mode from the table; combine modes when explicitly needed. Read the corresponding reference before proceeding.
 
@@ -28,15 +28,18 @@ Use this skill with Codex, Claude Code or OpenCode. See [installation and invoca
 | ENFORCE | Implement or modify UI | [enforce](references/enforce.md) |
 | REVIEW | Review changes without editing | [review](references/review.md) |
 | SYNC | Update docs for approved design evolution | [sync](references/sync.md) |
+| REDESIGN | Explicitly requested partial or complete redesign of an existing UI | [redesign](references/redesign.md) |
 
-For documentation use [design template](references/design-template.md). For optional team integration use [AGENTS.md and CLAUDE.md proposal](references/agents-proposal.md).
+Do not select REDESIGN for ordinary frontend development or minor UI improvements. A redesign request permits investigation and a proposal, not UI implementation before design approval.
+
+For documentation use [design template](references/design-template.md). For REDESIGN planning or work touching an active migration, read [migration rules and template](references/migration-template.md). Apply its scope map to choose legacy or approved target conventions; DESIGN.next.md alone never replaces DESIGN.md. For relevant preview/tool discovery read [optional tooling](references/optional-tooling.md); continue with source analysis when visual tools are unavailable. For optional team integration use [AGENTS.md and CLAUDE.md proposal](references/agents-proposal.md).
 
 ## Invariants
 - Reuse before create: search by semantic purpose, not just component name. Prefer existing variants, composition and supported extension points.
 - Use canonical tokens and semantic roles; avoid arbitrary colors, spacing, fonts, radii, shadows and breakpoints. Legitimate data visualization or domain-specific values may differ; explain exceptions.
-- Preserve established layout, density, interaction and accessibility patterns. Do not copy a known defect just for consistency.
-- Do not silently redesign, add dependencies, change shared defaults, or expand the task into a migration. Obtain approval for material system changes.
-- Keep tokens and component APIs in code as the source of implemented values; link to them rather than duplicating tables of values in documentation.
+- Preserve established layout, density, interaction and accessibility patterns outside an approved REDESIGN scope. Do not copy a known defect just for consistency.
+- Do not silently redesign, add dependencies, change shared defaults, or expand the task into a migration. REDESIGN is an intentional exception only within its explicit approvals; preserve business logic, features, routes, APIs, permissions and application behavior unless explicitly requested otherwise.
+- Keep tokens and component APIs in code as the source of implemented values; link to them rather than duplicating tables of values in documentation. A redesign proposal may define proposed values before code exists; mark them proposed and link canonical sources once implemented.
 - Distinguish approved, observed, proposed and unknown conventions. Frequency alone does not establish approval.
 - Consider responsive layouts, keyboard/focus, semantic labels, contrast, loading, empty, error, disabled and theme states where applicable.
 - Never overwrite unrelated changes or edit generated/vendor files. Do not expose secrets or production data in screenshots or reports.

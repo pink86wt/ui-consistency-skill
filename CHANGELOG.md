@@ -7,6 +7,20 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-19
+
+### Added
+
+- Explicit REDESIGN mode for partial or complete UI redesigns, with audit, design direction, proposal, approval, progressive migration and validation phases.
+- DESIGN.next.md proposal guidance and a UI-MIGRATION.md template covering scope, approvals, functional preservation, coexistence, progress, cleanup and promotion.
+- Optional discovery of existing Playwright, Storybook, browser automation, Chrome DevTools MCP, Figma MCP, other relevant MCP tools, native previews and simulators, with a source-analysis fallback.
+- Partial and complete redesign usage examples and documentation of approval requirements and limitations.
+
+### Changed
+
+- AUDIT, INIT, ENFORCE, REVIEW and SYNC now respect the applicable legacy or target design system during active migrations.
+- Design preservation remains the default; redesign requires explicit intent and design approval before UI implementation. Component/style removal and final design-document promotion require explicit approval.
+
 ## [1.0.0] - 2026-12-19
 
 ### Added

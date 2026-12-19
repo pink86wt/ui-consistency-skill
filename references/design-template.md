@@ -1,6 +1,8 @@
 # DESIGN.md template
 Adapt headings to the actual project; omit irrelevant sections. Prefer repository-relative paths and symbols. For each rule mark status: approved, observed, proposed, unknown. Never fill gaps with invented values.
 
+For DESIGN.next.md in REDESIGN, explicitly propose new values and decisions with rationale rather than presenting them as observed or approved. Include proposal revision, affected scope, approval status and links to the UI-MIGRATION.md scope map when available. Keep existing DESIGN.md unchanged during the proposal; replacing it requires approved completion and promotion.
+
 # Design system
 ## Scope and principles
 Apps/packages, intended users/platforms, visual principles, ownership, approval process.
