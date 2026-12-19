@@ -1,0 +1,4 @@
+# SYNC
+Inspect existing DESIGN.md or equivalent, relevant diffs, token sources and component APIs. Establish which design changes were explicitly approved; do not infer approval from a merged commit or repeated usage alone. If unclear, present a proposed documentation diff and request confirmation.
+
+When authorized, update only affected documentation sections, canonical source links, component usage, exceptions and migration notes. Preserve unrelated content and app-specific boundaries. Remove obsolete guidance only with evidence. Avoid duplicating literal values already maintained in code. Mark unresolved drift rather than rewriting documentation to legitimize it. Do not change application code as part of SYNC unless explicitly requested. AGENTS.md and CLAUDE.md integration remains propose-only: do not create or modify either file without explicit approval for that integration. Report changed sections, evidence and remaining inconsistencies.

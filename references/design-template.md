@@ -1,0 +1,24 @@
+# DESIGN.md template
+Adapt headings to the actual project; omit irrelevant sections. Prefer repository-relative paths and symbols. For each rule mark status: approved, observed, proposed, unknown. Never fill gaps with invented values.
+
+# Design system
+## Scope and principles
+Apps/packages, intended users/platforms, visual principles, ownership, approval process.
+## Sources of truth
+Theme/token files, shared component entrypoints, documentation/stories, tests; precedence and app overrides.
+## Foundations
+Semantic color roles and themes; typography hierarchy; spacing and density; borders, radius, elevation; icons and motion. Link canonical definitions and describe usage, not duplicate values.
+## Layout and responsiveness
+Containers, grids, breakpoints, navigation, platform adaptations.
+## Component catalog
+For each relevant primitive: purpose, import path/symbol, supported variants, example consumer, when not to use it. Include buttons, inputs, tables, dialogs, cards and navigation only where applicable.
+## Interaction and feedback
+Focus, hover, pressed, disabled, loading, empty, error, success, validation and confirmation patterns.
+## Accessibility
+Applicable standards/targets, keyboard and assistive technology behavior, labels, contrast, reduced motion and touch targets. Distinguish verified from intended.
+## Exceptions and anti-patterns
+Approved exceptions with scope/rationale; prohibited duplication or arbitrary styles; known legacy debt (not a convention).
+## Validation and evolution
+Existing check commands, optional visual review, how to propose and approve new tokens/variants, documentation update process.
+## Open decisions
+Unresolved conflicts, missing evidence, coverage limitations.
