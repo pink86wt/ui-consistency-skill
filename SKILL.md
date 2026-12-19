@@ -34,6 +34,12 @@ Do not select REDESIGN for ordinary frontend development or minor UI improvement
 
 For documentation use [design template](references/design-template.md). For REDESIGN planning or work touching an active migration, read [migration rules and template](references/migration-template.md). Apply its scope map to choose legacy or approved target conventions; DESIGN.next.md alone never replaces DESIGN.md. For relevant preview/tool discovery read [optional tooling](references/optional-tooling.md); continue with source analysis when visual tools are unavailable. For optional team integration use [AGENTS.md and CLAUDE.md proposal](references/agents-proposal.md).
 
+## Questions and feedback — all modes
+- Prefer ordinary chat messages over agent-specific interactive question tools. Never require keyboard navigation, selection widgets or a particular agent interface to answer.
+- Group related questions into a single message. When alternatives exist, present clearly numbered options with enough context to compare them; accept an option number or free-form feedback, including alternatives not listed. For multiple questions, label each decision so numbered replies are unambiguous.
+- Ask only for consequential choices that remain unresolved after considering the task, existing approvals and project evidence. Clearly identify pending decisions and wait for user input before dependent actions; independent analysis may continue without deciding for the user.
+- Never interpret unanswered questions, silence or elapsed time as approval. Keep the existing approval gates: preferences and refinement feedback are not implementation authorization. A numbered reply answers only the stated question; when requesting approval, state the concrete action, revision and scope so any approval is explicit and unambiguous.
+
 ## Invariants
 - Reuse before create: search by semantic purpose, not just component name. Prefer existing variants, composition and supported extension points.
 - Use canonical tokens and semantic roles; avoid arbitrary colors, spacing, fonts, radii, shadows and breakpoints. Legitimate data visualization or domain-specific values may differ; explain exceptions.

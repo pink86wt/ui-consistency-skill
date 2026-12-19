@@ -22,6 +22,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - AUDIT, INIT, ENFORCE, REVIEW and SYNC now respect the applicable legacy or target design system during active migrations.
 - Design preservation remains the default; redesign requires explicit intent and design approval before UI implementation. Component/style removal and final design-document promotion require explicit approval.
 - Visual proposals and DESIGN.next.md now track matching revisions, changes and unresolved decisions. Preferences and refinement feedback remain distinct from direction approval and implementation authorization, with ordinary chat available for responses and existing approved designs reused where sufficient.
+- All modes now prefer grouped ordinary-chat questions with numbered alternatives and free-form replies, without requiring interactive widgets or keyboard navigation. Consequential unresolved decisions wait for user input; unanswered questions never imply approval.
 
 ## [1.0.0] - 2026-12-19
 

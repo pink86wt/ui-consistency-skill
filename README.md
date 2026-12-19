@@ -27,7 +27,7 @@ Once the repository is published, install it with:
 npx skills add https://github.com/pink86wt/ui-consistency-skill --skill ui-consistency
 ```
 
-Run this from the target project and select the desired agent interactively. To target Claude Code directly:
+Run this from the target project. To choose the agent directly without an interactive installer prompt, use `--agent`; for Claude Code:
 
 ```sh
 npx skills add https://github.com/pink86wt/ui-consistency-skill --skill ui-consistency --agent claude-code
@@ -87,6 +87,12 @@ OpenCode loads skills through its skill tool. The example asks it to load `ui-co
 
 Use INIT for a new UI, ENFORCE with an implementation request, REVIEW with the intended diff/base, or SYNC with the approved design changes. The workflow and approval rules are identical across agents.
 
+## Questions and feedback
+
+All six modes prefer ordinary chat messages over agent-specific interactive question tools. Related questions are grouped into a single message, with clearly numbered options when alternatives are available. You can answer with an option number or free-form feedback, including an alternative not listed. When several decisions are grouped, each is labeled so your answers can identify the relevant question. No keyboard navigation or interactive selection widget is required; the workflow is the same in Codex, Claude Code and OpenCode.
+
+The agent identifies consequential unresolved decisions and waits for your response before taking dependent actions; independent analysis may continue. Unanswered questions, silence and elapsed time never count as approval. A numbered answer applies only to the stated question: choosing a visual preference does not authorize implementation. Approval requests identify the concrete action, revision and scope, and all existing approval gates remain in effect.
+
 ## Redesign and migration
 
 REDESIGN is an intentional exception to preserving the current visual identity. It is selected only for an explicit redesign request, never automatically for ordinary frontend development or minor UI improvements. The five existing modes remain available with their existing defaults.
@@ -110,7 +116,7 @@ For web projects, the preferred format is a self-contained HTML file with embedd
 
 The agent provides an exact file path or download link and opening instructions. To view an HTML proposal outside the agent interface, save/download the file if needed, then double-click it or use your browser's Open File command (Ctrl+O on Windows/Linux, Cmd+O on macOS). Image/PDF or native previews include suitable viewer/platform instructions and any fidelity limitations. See [proposal artifact guidance](references/optional-tooling.md#proposal-artifacts).
 
-Each refinement updates DESIGN.next.md and the matching previews together, recording the revision, selected or pending alternative, changes and unresolved decisions. You can give feedback or approval in ordinary chat if interactive questions are unavailable or unanswered. Preferences and refinement feedback do not authorize implementation, and silence is not approval. Approval applies to the explicit direction, revision and scope; newer drafts do not silently replace an approved baseline.
+Each refinement updates DESIGN.next.md and the matching previews together, recording the revision, selected or pending alternative, changes and unresolved decisions. Ordinary chat is the preferred way to give feedback or approval, using numbered options or free-form responses. Preferences and refinement feedback do not authorize implementation, and silence is not approval. Approval applies to the explicit direction, revision and scope; newer drafts do not silently replace an approved baseline.
 
 ### Usage examples
 
