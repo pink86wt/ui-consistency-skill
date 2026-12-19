@@ -14,15 +14,28 @@ Gather product requirements, audience/platform needs, user preferences, accessib
 
 Propose colors, typography, spacing, shapes, layouts and interaction patterns suited to this project. Explain significant decisions and tradeoffs, including what stays familiar. Do not impose a predefined aesthetic, framework or component library. Visual references guide the proposal; they do not authorize copying behavior or adopting dependencies.
 
+Provide meaningful visual proposals before application UI implementation when they help the user evaluate the direction. If the user has already supplied an approved design covering the scope, reuse and link it; do not generate alternatives or previews unnecessarily. Otherwise, adapt the preview to the decisions at hand, including as appropriate:
+
+- A direction board comparing distinct alternatives, with labeled differences and rationale rather than cosmetic variations of one predetermined aesthetic.
+- Color palettes with semantic roles, typography and hierarchy examples, spacing and shape treatments.
+- Representative components and relevant interaction states, such as focus, disabled, loading or error.
+- Mockups of representative application screens, including desktop and mobile layouts when relevant. Show enough real layout/content structure to assess the direction, using non-sensitive sample data.
+
+For web projects, prefer a self-contained HTML proposal that opens directly in a browser; for native apps, adapt to existing platform capabilities. Follow [proposal artifact guidance](optional-tooling.md#proposal-artifacts) for isolation, labeling and opening instructions. Creating an isolated mockup before approval is proposal work, not permission to change application code. If visual rendering is unavailable, still provide a static HTML proposal when feasible, clearly marking it as uninspected; report limitations instead of requiring automation or MCP access.
+
 ## Phase 3 — Design system proposal
 
 Document the direction in the target project's DESIGN.next.md, adapting the design template. Keep the existing DESIGN.md unchanged. Mark the proposal revision, scope, decision status and unresolved choices. Define semantic tokens, shared components, states, accessibility and responsive conventions. Proposed values are permitted before implementation; do not present them as implemented tokens.
 
 Include an inventory linking existing components to reuse, adaptation or replacement decisions, with rationale and intended canonical paths. Resolve shared components that serve both legacy and target areas. If design documentation is absent, record observed legacy sources in the proposal rather than inventing approved legacy conventions. If DESIGN.next.md already exists, preserve unrelated proposals and check its approval/scope before revising it.
 
+Keep DESIGN.next.md synchronized with the current visual proposal: record a revision identifier, selected or pending alternative, preview paths, significant changes since the previous revision, unresolved decisions and approval status. Label preview artifacts with the same revision. Update the documentation and affected previews together during refinement; do not ask for approval of mismatched revisions. Preserve the exact revision/scope associated with any existing approval; a newer draft does not supersede that approved baseline without the required approval.
+
 ## Phase 4 — Approval
 
-Present the concrete direction, DESIGN.next.md revision, affected scope, significant behavior implications and open decisions. Require explicit user approval of that direction before any UI implementation. An initial redesign request, a proposal file, a merged change or approval of an earlier revision is not approval of a materially different proposal. Iterate on the proposal when requested; pause dependent implementation while approval is pending.
+Present the concrete direction, DESIGN.next.md revision, preview paths and opening instructions, affected scope, significant behavior implications and unresolved decisions. Clearly distinguish proposal artifacts from implemented or validated application designs. Require explicit user approval of the selected direction and revision before application UI implementation. An initial redesign request, a proposal file, a merged change or approval of an earlier revision is not approval of a materially different proposal. Reuse applicable existing explicit approval when its direction and scope are unchanged.
+
+Invite iterative refinement and keep the proposal/documentation synchronized. Visual preferences, option rankings and refinement feedback are not implementation authorization; distinguish them from explicit approval of the selected direction and from authorization to implement. If interactive questions are unavailable or unanswered, present the same choices and unresolved decisions in ordinary chat and accept the user's chat response. Silence is never approval. Keep consequential decisions pending and pause dependent implementation until resolved; record explicitly deferred decisions and their scope rather than inventing answers.
 
 Record the approval reference and approved scope. Proceed only when UI implementation is also within the user's authorized task; a proposal-only request remains proposal-only. Design approval does not authorize unrelated architecture, business logic, route/API/permission changes, new dependencies or tooling. Material deviations from the approved direction require renewed approval for the affected scope.
 

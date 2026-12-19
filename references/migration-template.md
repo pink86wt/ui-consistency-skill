@@ -25,6 +25,7 @@ Create UI-MIGRATION.md in the target project during REDESIGN planning; adapt thi
 - Explicitly retained legacy areas and excluded work.
 - Current DESIGN.md (or equivalent) and DESIGN.next.md paths and proposal revision.
 - Direction approval: user approval reference, revision and scope, or pending.
+- Matching visual proposal paths (or supplied approved design), selected direction, and unresolved/deferred decisions. Preferences and feedback are not implementation authorization.
 - Implementation authorization and any phase limits.
 - Additional approvals required for dependencies, behavior changes, cleanup and promotion.
 

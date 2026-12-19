@@ -94,26 +94,36 @@ REDESIGN is an intentional exception to preserving the current visual identity. 
 The [REDESIGN workflow](references/redesign.md) has six phases:
 
 1. Audit the existing UI, reusable components/tokens and technical debt. Record required features, business logic and workflows separately from visual concerns.
-2. Gather requirements, preferences and optional references, then propose a project-specific design direction with rationale.
-3. Document proposed tokens, components and reuse/adaptation/replacement decisions in DESIGN.next.md. Keep DESIGN.md unchanged during the proposal.
-4. Obtain explicit user approval of the concrete direction before implementing UI changes. Refine the proposal iteratively when needed.
+2. Gather requirements, preferences and optional references, then propose a project-specific design direction with rationale and useful visual previews.
+3. Document proposed tokens, components and reuse/adaptation/replacement decisions in DESIGN.next.md, keeping it synchronized with the current proposal revision. Keep DESIGN.md unchanged during the proposal.
+4. Refine the visual proposal iteratively and obtain explicit user approval of the selected direction and revision before implementing application UI changes.
 5. Prepare UI-MIGRATION.md and migrate in manageable phases, prioritizing scoped shared tokens, foundational components and layouts before screens. Track boundaries, validation, temporary coexistence and remaining work.
 6. Validate against the approved design system and functional baseline. Obtain approval for obsolete component/style removal and, after agreed completion, promotion of DESIGN.next.md to DESIGN.md.
 
 These documents belong to each target project, not the reusable skill repository. Use the [migration rules and template](references/migration-template.md) for UI-MIGRATION.md. Partial redesigns explicitly retain unaffected legacy areas; their conventions must survive promotion. Once promoted, DESIGN.md guides subsequent ENFORCE and REVIEW work.
+
+### Visual proposals before implementation
+
+When useful for choosing a direction, proposals can include a board comparing distinct alternatives, color palettes and semantic roles, typography/hierarchy examples, representative components and interaction states, and mockups of representative screens with desktop/mobile previews where relevant. The content follows the project's needs without imposing an aesthetic or component library. If an approved design already covers the scope, the skill reuses it instead of generating unnecessary previews.
+
+For web projects, the preferred format is a self-contained HTML file with embedded styles and any illustrative interactions, without external assets, additional dependencies or a development server. Native proposals adapt to available tools and platform formats. Artifacts stay outside production code/builds, are labeled with their proposal revision and unimplemented/unvalidated status, and never connect to real application APIs or production data. Browser automation and MCP integrations remain optional; an unrendered preview is identified as such.
+
+The agent provides an exact file path or download link and opening instructions. To view an HTML proposal outside the agent interface, save/download the file if needed, then double-click it or use your browser's Open File command (Ctrl+O on Windows/Linux, Cmd+O on macOS). Image/PDF or native previews include suitable viewer/platform instructions and any fidelity limitations. See [proposal artifact guidance](references/optional-tooling.md#proposal-artifacts).
+
+Each refinement updates DESIGN.next.md and the matching previews together, recording the revision, selected or pending alternative, changes and unresolved decisions. You can give feedback or approval in ordinary chat if interactive questions are unavailable or unanswered. Preferences and refinement feedback do not authorize implementation, and silence is not approval. Approval applies to the explicit direction, revision and scope; newer drafts do not silently replace an approved baseline.
 
 ### Usage examples
 
 Partial redesign with Codex:
 
 ```text
-$ui-consistency REDESIGN only the account settings screens. Keep the rest of the UI legacy. Preserve all features, routes, APIs and permissions. Propose DESIGN.next.md for approval before implementation.
+$ui-consistency REDESIGN only the account settings screens. Keep the rest of the UI legacy. Preserve all features, routes, APIs and permissions. Propose DESIGN.next.md and a standalone HTML preview of useful alternatives for approval before implementation.
 ```
 
 Complete redesign with Claude Code:
 
 ```text
-/ui-consistency REDESIGN the application's full UI. Gather my preferences, audit the current workflows and propose a new design system. Preserve business logic and behavior. Wait for design approval before UI implementation, then migrate progressively with UI-MIGRATION.md.
+/ui-consistency REDESIGN the application's full UI. Gather my preferences, audit the current workflows and propose a new design system with representative desktop/mobile mockups. Preserve business logic and behavior. Wait for design approval before application UI implementation, then migrate progressively with UI-MIGRATION.md.
 ```
 
 Continuing an approved migration with OpenCode:

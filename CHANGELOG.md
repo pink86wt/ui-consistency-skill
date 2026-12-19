@@ -15,11 +15,13 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - DESIGN.next.md proposal guidance and a UI-MIGRATION.md template covering scope, approvals, functional preservation, coexistence, progress, cleanup and promotion.
 - Optional discovery of existing Playwright, Storybook, browser automation, Chrome DevTools MCP, Figma MCP, other relevant MCP tools, native previews and simulators, with a source-analysis fallback.
 - Partial and complete redesign usage examples and documentation of approval requirements and limitations.
+- Visual direction proposals with appropriate alternatives, palettes, typography, component states and screen mockups; isolated standalone HTML previews for web projects, platform-adapted native previews and instructions for opening artifacts outside the agent interface.
 
 ### Changed
 
 - AUDIT, INIT, ENFORCE, REVIEW and SYNC now respect the applicable legacy or target design system during active migrations.
 - Design preservation remains the default; redesign requires explicit intent and design approval before UI implementation. Component/style removal and final design-document promotion require explicit approval.
+- Visual proposals and DESIGN.next.md now track matching revisions, changes and unresolved decisions. Preferences and refinement feedback remain distinct from direction approval and implementation authorization, with ordinary chat available for responses and existing approved designs reused where sufficient.
 
 ## [1.0.0] - 2026-12-19
 

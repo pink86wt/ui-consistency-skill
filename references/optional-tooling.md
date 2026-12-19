@@ -25,6 +25,16 @@ Record the screen/component, source or preview, viewport/device, theme and inter
 
 Respect report-only modes: do not modify application code, configuration or tracked snapshots to obtain evidence. Capture files only within the authorized deliverable scope; otherwise report observations in the response.
 
+## Proposal artifacts
+
+In REDESIGN, keep visual proposals separate from production source, routes, builds and application assets. Use a clearly named proposal location suited to the project, for example `docs/ui-proposals/r02/index.html`, and link it from DESIGN.next.md. Do not import proposals into the application or wire them into its navigation/build. Label every artifact with its revision and a visible notice such as: "Design proposal r02 — not implemented or validated in the application." Any controls or interactions are illustrative; do not connect them to real APIs, authentication or production data. Do not publish previews or modify remote designs without authorization.
+
+For web previews, prefer a standalone HTML file with inline CSS and, only if useful, inline JavaScript for simulated interactions. Use system fonts or embedded authorized assets; avoid CDNs, remote fonts, package installs, imports/fetches and server requirements so the file works offline when opened directly. Show relevant desktop/mobile layouts or explain how to resize the browser to the represented viewport sizes. A static proposal needs no browser automation or MCP integration to be generated. If it has not been opened or rendered, say so; inspecting the preview later still does not validate the application.
+
+For native applications, use formats supported by available authorized tools, such as image/PDF boards, existing design-tool exports or isolated native previews. Do not change application code or add SDKs/dependencies to produce a proposal. A browser mockup can illustrate native layout when useful, but label platform fidelity and interaction limitations. If no suitable visual format can be produced, continue with the documented direction and explicitly identify the missing visual evidence.
+
+When delivering a preview, give its exact file path or accessible download link and opening steps outside the agent interface. For a standalone HTML file, tell the user to save/download it if working remotely, then double-click it or use the browser's Open File command (Ctrl+O on Windows/Linux, Cmd+O on macOS). For image/PDF proposals, identify the file and a standard viewer; for existing platform previews, provide the relevant available tool and project-specific opening steps. Explain simulated states and any unverified rendering or device behavior. Do not require the user to start a development server for a self-contained HTML proposal.
+
 ## When visual analysis is unavailable
 
 Continue with token/theme definitions, component APIs/imports, styles, routes, stories as source, and relevant existing tests that can run with available tooling. Report which visual capabilities were unavailable or unusable, which sources were inspected, and which rendered layouts, responsive states or visual/accessibility properties remain unverified. Distinguish checks actually run from recommendations. Do not require screenshots, a new connector or new dependencies to complete a source-only report.
