@@ -1,8 +1,8 @@
 ---
 name: ui-consistency
-description: Maintain project-specific UI consistency across developers and coding agents. Use for creating or modifying screens, components, layouts, styles, themes, interaction states, responsive behavior, accessibility, or reviewing frontend diffs; auditing existing design conventions; initializing a design system in a new project; synchronizing design documentation after approved changes; or an explicitly requested partial or complete redesign of an existing UI. Adapt to web, mobile and desktop frameworks without imposing a visual style or component library. Reuse existing primitives and tokens, identify evidence-backed inconsistencies, and validate changes using available project tooling. Do not use for unrelated backend-only work.
+description: Maintain project-specific UI consistency across developers and coding agents. Use for creating or modifying screens, components, layouts, styles, themes, interaction states, responsive behavior, accessibility, or reviewing frontend diffs; auditing existing design conventions; initializing a design system in a new project; synchronizing design documentation after approved changes; or an explicitly requested partial or complete redesign of an existing UI. Adapt to web, mobile and desktop frameworks without imposing a visual style or component library. Reuse existing primitives and tokens, identify evidence-backed inconsistencies, and validate changes using available project tooling. Consume existing brand guidelines as UI input, not to define brand identity. Do not use for branding-only or unrelated backend-only work.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 # UI consistency
 
@@ -14,11 +14,12 @@ Use this skill with Codex, Claude Code or OpenCode. See [installation and invoca
 - AGENTS.md and CLAUDE.md integration: propose a patch, never create or modify either instruction file without explicit approval for that integration. In AUDIT, keep integration proposals in the response only.
 - No required dependencies, connectors, network access or framework. Keep project-specific decisions in the repository, not this skill.
 - Discover relevant existing preview and MCP tools when useful; visual analysis remains optional. Never install dependencies, configure MCP servers or introduce tooling without explicit user approval.
+- Brand guidelines are optional input. Never automatically create, modify or replace brand identity documentation; brand definition is outside this skill's scope.
 
 ## Start every task
 1. Identify repository root, affected app/package and applicable instructions, including AGENTS.md, CLAUDE.md and nested instructions where present. Inspect existing working changes; preserve unrelated edits. In monorepos, distinguish shared system from app-specific overrides.
-2. Locate DESIGN.md (or equivalent established design documentation), token/theme sources, shared components, representative screens and relevant tests. Check for DESIGN.next.md and UI-MIGRATION.md to identify proposals or active migrations. Read only the relevant scope. Do not assume a particular directory structure or framework.
-3. Resolve conflicts: follow explicit authorized task requirements and repository instructions; use approved design documentation for intended conventions and code for actual implementation. Report drift rather than silently treating either as correct. Ask only when a consequential choice cannot be resolved from evidence.
+2. Locate DESIGN.md (or equivalent established design documentation), token/theme sources, shared components, representative screens and relevant tests. Check for DESIGN.next.md and UI-MIGRATION.md to identify proposals or active migrations, and relevant brand documentation, assets or explicitly supplied references. Read only the relevant scope. Do not assume a particular directory structure or framework.
+3. Resolve conflicts: follow explicit authorized task requirements and repository instructions; distinguish approved brand/design rules, external recommendations and observed code. Report conflicts rather than silently overriding approved decisions. Ask only when a consequential choice cannot be resolved from evidence.
 4. Select mode from the table; combine modes when explicitly needed. Read the corresponding reference before proceeding.
 
 | Mode | Trigger | Reference |
@@ -34,6 +35,8 @@ Do not select REDESIGN for ordinary frontend development or minor UI improvement
 
 For documentation use [design template](references/design-template.md). For REDESIGN planning or work touching an active migration, read [migration rules and template](references/migration-template.md). Apply its scope map to choose legacy or approved target conventions; DESIGN.next.md alone never replaces DESIGN.md. For relevant preview/tool discovery read [optional tooling](references/optional-tooling.md); continue with source analysis when visual tools are unavailable. For optional team integration use [AGENTS.md and CLAUDE.md proposal](references/agents-proposal.md).
 
+When brand documentation, assets or external skill recommendations are relevant, read [brand guidelines](references/brand-guidelines.md) for discovery, UI translation and conflict resolution. If no guidelines exist, continue the existing workflow without requiring branding work or another skill.
+
 ## Questions and feedback — all modes
 - Prefer ordinary chat messages over agent-specific interactive question tools. Never require keyboard navigation, selection widgets or a particular agent interface to answer.
 - Group related questions into a single message. When alternatives exist, present clearly numbered options with enough context to compare them; accept an option number or free-form feedback, including alternatives not listed. For multiple questions, label each decision so numbered replies are unambiguous.
@@ -43,7 +46,7 @@ For documentation use [design template](references/design-template.md). For REDE
 ## Invariants
 - Reuse before create: search by semantic purpose, not just component name. Prefer existing variants, composition and supported extension points.
 - Use canonical tokens and semantic roles; avoid arbitrary colors, spacing, fonts, radii, shadows and breakpoints. Legitimate data visualization or domain-specific values may differ; explain exceptions.
-- Preserve established layout, density, interaction and accessibility patterns outside an approved REDESIGN scope. Do not copy a known defect just for consistency.
+- Preserve established layout, density, interaction and accessibility patterns outside an approved REDESIGN scope. Do not preserve accessibility, security or functional defects for stylistic consistency; report them and address only within authorized scope.
 - Do not silently redesign, add dependencies, change shared defaults, or expand the task into a migration. REDESIGN is an intentional exception only within its explicit approvals; preserve business logic, features, routes, APIs, permissions and application behavior unless explicitly requested otherwise.
 - Keep tokens and component APIs in code as the source of implemented values; link to them rather than duplicating tables of values in documentation. A redesign proposal may define proposed values before code exists; mark them proposed and link canonical sources once implemented.
 - Distinguish approved, observed, proposed and unknown conventions. Frequency alone does not establish approval.

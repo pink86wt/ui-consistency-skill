@@ -7,6 +7,21 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-20
+
+### Added
+
+- Optional discovery and consumption of project brand guidelines, documented visual identity, assets and explicitly supplied references without prescribing filenames, formats or directories.
+- Shared brand-guidelines guidance separating brand definition from UI design systems, proposals, migration records and implemented code.
+- Contextual interoperability with branding, frontend design, accessibility and quality improvement skills without requiring their installation or invocation.
+- Brand integration examples for new UI, existing UI audits and redesign with external brand exploration.
+
+### Changed
+
+- All six modes now translate or check applicable approved brand inputs while preserving their existing workflows and continuing normally when brand documentation is absent.
+- Conflicting brand/design/code recommendations are reported with evidence and approval status; consequential decisions wait for user input, and accessibility, security or functional defects are not preserved for stylistic consistency.
+- REDESIGN distinguishes UI evolution within a brand from a proposed brand refresh, requiring a separate brand decision while retaining UI previews, approval gates and progressive migration safeguards. Brand identity documentation is never automatically created, modified or replaced.
+
 ## [1.1.0] - 2026-12-19
 
 ### Added

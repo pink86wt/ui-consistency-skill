@@ -1,4 +1,6 @@
 # SYNC
+Check alignment among available [brand guidelines](brand-guidelines.md), scoped design documentation and approved implementation changes. Update only authorized UI documentation and relevant source links; report discrepancies without silently rewriting brand identity documentation. A brand revision or external recommendation alone does not approve UI changes or replace the migration scope map.
+
 During an active migration, apply the [migration scope rules](migration-template.md). Update only approved facts in the document governing that area: DESIGN.md for legacy rules, approved DESIGN.next.md sections for target rules, and UI-MIGRATION.md for progress. Do not infer completion from merged code, move planned areas to migrated without evidence, overwrite legacy conventions with target rules, or promote DESIGN.next.md early. Promotion requires completed agreed scope and explicit completion/promotion approval under [REDESIGN](redesign.md); afterward update the promoted DESIGN.md, preserving retained legacy scope distinctions.
 
 Inspect existing DESIGN.md or equivalent, relevant diffs, token sources and component APIs. Establish which design changes were explicitly approved; do not infer approval from a merged commit or repeated usage alone. If unclear, present a proposed documentation diff and request confirmation.

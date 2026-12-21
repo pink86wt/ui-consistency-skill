@@ -1,6 +1,6 @@
 # ui-consistency
 
-Version 1.1.0. A reusable, framework-agnostic skill for Codex, Claude Code and OpenCode that maintains a project's own design conventions and supports explicitly requested UI redesigns. No mandatory dependencies or framework-specific setup.
+Version 1.2.0. A reusable, framework-agnostic skill for Codex, Claude Code and OpenCode that maintains a project's own design conventions, consumes optional brand guidelines and supports explicitly requested UI redesigns. No mandatory dependencies or framework-specific setup.
 
 ## Modes
 
@@ -86,6 +86,43 @@ Use the ui-consistency skill in AUDIT mode for the settings UI. Report findings 
 OpenCode loads skills through its skill tool. The example asks it to load `ui-consistency`; it does not require a custom slash command. Invocation follows the official skill documentation linked above. Agents may also select the skill automatically when their discovery settings allow it. If discovery fails, check the exact destination and SKILL.md filename, agent permissions and duplicate installations; restart the agent if needed.
 
 Use INIT for a new UI, ENFORCE with an implementation request, REVIEW with the intended diff/base, or SYNC with the approved design changes. The workflow and approval rules are identical across agents.
+
+## Optional brand guidelines
+
+The skill discovers relevant brand documents, assets and explicitly supplied references without requiring a filename, format or directory. Examples include BRAND.md, BRAND-GUIDELINES.md, BRAND-IDENTITY.md, material under docs/, and outputs supplied by other skills. If no guidelines exist, all existing workflows continue normally, including INIT for a new UI. Repeated styles and undocumented assets are observed evidence, not automatically approved brand rules.
+
+Brand definition stays separate from UI design: BRAND.md or equivalent owns identity, personality, positioning, values and tone; DESIGN.md owns the current UI system; DESIGN.next.md owns the UI proposal; UI-MIGRATION.md tracks scope, approvals and progress; source code remains the actual implementation. The skill references brand sources and translates their relevant principles into semantic tokens, typography hierarchy, components and interaction conventions. It does not automatically create, modify or replace brand identity documents or become a branding skill. See [brand guidelines guidance](references/brand-guidelines.md).
+
+| Mode | Brand integration when guidelines are available |
+|---|---|
+| AUDIT | Report evidence-backed brand deviations separately from ordinary UI inconsistencies, without changing code or brand documentation. |
+| INIT | Translate approved brand inputs into usable, accessible UI conventions; link the source. |
+| ENFORCE | Respect the applicable brand and design system while reusing tokens/components. |
+| REVIEW | Identify conflicting changes with evidence and concrete recommendations, distinguishing approved interpretations from accidental drift. |
+| SYNC | Check brand/design/code alignment and update authorized UI documentation; report brand discrepancies. |
+| REDESIGN | Explore new UI directions within the brand; handle a proposed brand refresh as a separate approval decision. |
+
+Conflicting brand rules, design documentation, code or external skill recommendations are reported with their scope and approval status. Neither brand nor design documents silently override the other. The skill proposes resolutions, waits for consequential decisions through ordinary chat and preserves all existing approval gates. Accessibility, security and functional defects must not be copied for stylistic consistency; report them and address only authorized scope.
+
+Branding, frontend design, accessibility and quality improvement skills can supply contextual input without becoming dependencies. Their recommendations do not automatically supersede approved project decisions, and no additional skill installation is required. Brand-refresh approval is separate from UI direction approval and implementation authorization; the existing previews, revision tracking, migration boundaries and cleanup/promotion gates remain in effect.
+
+New UI with approved brand documentation, using Codex:
+
+```text
+$ui-consistency INIT the new UI using our approved docs/BRAND.md. Translate the relevant colors, typography and visual language into proposed UI conventions in DESIGN.md. Preserve accessibility and leave brand documentation unchanged.
+```
+
+Existing UI with brand and design rules, using Claude Code:
+
+```text
+/ui-consistency AUDIT the settings UI against the approved BRAND-GUIDELINES.md and DESIGN.md. Separate brand deviations from UI inconsistencies, report conflicting sources and make no code or brand-document changes.
+```
+
+External brand exploration during redesign, using OpenCode:
+
+```text
+Use ui-consistency in REDESIGN mode for the dashboard. Treat the supplied branding-skill exploration as a draft, not approval. Keep alternatives within the current approved brand, label any refresh-dependent alternative as conditional, and obtain the separate brand and UI approvals before dependent implementation.
+```
 
 ## Questions and feedback
 

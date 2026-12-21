@@ -1,4 +1,6 @@
 # AUDIT
+When brand inputs are available, apply [brand guidelines](brand-guidelines.md). Compare scoped UI conventions with applicable approved brand rules; report evidence-backed brand deviations separately from ordinary UI inconsistencies, proposed interpretations and unknowns. Keep findings in the report; do not edit brand documents or infer a new identity.
+
 If a redesign is in progress, apply the [migration scope rules](migration-template.md). Report migrated, in-progress, planned and retained legacy areas separately; compare each with its applicable approved conventions. Flag boundary leakage or undocumented drift without treating approved temporary coexistence as an inconsistency. Do not update migration records during AUDIT.
 
 1. Inventory scoped apps, framework, styling approach, manifests, theme/token definitions, shared components, stories, tests and representative routes. Exclude generated, vendor and build output. Sample common screens plus edge states; state coverage.

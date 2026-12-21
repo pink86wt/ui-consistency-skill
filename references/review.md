@@ -1,4 +1,6 @@
 # REVIEW
+Check changes against applicable established [brand guidelines](brand-guidelines.md) when available. Distinguish approved intentional UI interpretations or exceptions from accidental brand inconsistencies; cite the brand/design rule and changed code, explain impact and recommend a concrete correction. Treat unapproved external recommendations as context, not violations by themselves; report accessibility or functional defects regardless of style approval.
+
 For a diff touching an active migration, apply the [migration scope rules](migration-template.md). Check the approved direction, authorized phase, scope map and implementation status. Distinguish intentional target changes and documented temporary coexistence from accidental drift, premature phase transitions or leakage into legacy consumers. Do not judge migrated areas solely by legacy styling, or accept any change merely because it is labeled a redesign. Functional and accessibility regressions remain findings. Read migration records without editing them.
 
 Determine the requested diff/base or inspect current working changes if no base is supplied; state the chosen scope. Do not switch branches or modify files. Read relevant design rules and compare changed code with existing consumers and analogous screens.

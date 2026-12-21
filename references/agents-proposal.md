@@ -9,6 +9,7 @@ Suggested block for either file:
 ## UI consistency
 - For UI implementation, design audits and frontend reviews, use the ui-consistency skill when available.
 - Read the applicable DESIGN.md and canonical token/component sources before editing UI.
+- When brand guidelines exist, use their approved scope as UI input; report conflicts without redefining the brand or automatically editing brand documentation.
 - During an active redesign, read UI-MIGRATION.md and the approved DESIGN.next.md scope before choosing legacy or target conventions.
 - Reuse existing components and semantic tokens; preserve layout, interaction and accessibility conventions outside explicitly approved redesign changes.
 - Do not introduce new UI libraries, global visual defaults or redesigns without approval.
