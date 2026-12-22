@@ -1,5 +1,5 @@
 # AUDIT
-When brand inputs are available, apply [brand guidelines](brand-guidelines.md). Compare scoped UI conventions with applicable approved brand rules; report evidence-backed brand deviations separately from ordinary UI inconsistencies, proposed interpretations and unknowns. Keep findings in the report; do not edit brand documents or infer a new identity.
+When identity inputs are available, apply [visual identity and brand guidelines](brand-guidelines.md). Compare scoped UI conventions with applicable approved identity/brand rules; report evidence-backed identity deviations separately from ordinary UI inconsistencies, proposed interpretations and unknowns. Keep findings in the report; do not edit identity documents/assets or infer a new identity. Proposed identity documents remain proposals unless the applicable approval is explicit.
 
 If a redesign is in progress, apply the [migration scope rules](migration-template.md). Report migrated, in-progress, planned and retained legacy areas separately; compare each with its applicable approved conventions. Flag boundary leakage or undocumented drift without treating approved temporary coexistence as an inconsistency. Do not update migration records during AUDIT.
 

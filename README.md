@@ -1,6 +1,6 @@
 # ui-consistency
 
-Version 1.2.0. A reusable, framework-agnostic skill for Codex, Claude Code and OpenCode that maintains a project's own design conventions, consumes optional brand guidelines and supports explicitly requested UI redesigns. No mandatory dependencies or framework-specific setup.
+Version 1.2.1. A reusable, framework-agnostic skill for Codex, Claude Code and OpenCode that maintains a project's own design conventions, consumes optional visual identity and brand guidelines, and supports explicitly requested UI redesigns. No mandatory dependencies or framework-specific setup.
 
 ## Modes
 
@@ -87,24 +87,28 @@ OpenCode loads skills through its skill tool. The example asks it to load `ui-co
 
 Use INIT for a new UI, ENFORCE with an implementation request, REVIEW with the intended diff/base, or SYNC with the approved design changes. The workflow and approval rules are identical across agents.
 
-## Optional brand guidelines
+## Optional visual identity and brand guidelines
 
-The skill discovers relevant brand documents, assets and explicitly supplied references without requiring a filename, format or directory. Examples include BRAND.md, BRAND-GUIDELINES.md, BRAND-IDENTITY.md, material under docs/, and outputs supplied by other skills. If no guidelines exist, all existing workflows continue normally, including INIT for a new UI. Repeated styles and undocumented assets are observed evidence, not automatically approved brand rules.
+The skill discovers relevant identity documents, visual assets and explicitly supplied references without requiring a filename, format or directory. Examples include IDENTITY.md, IDENTITY.next.md, VISUAL-IDENTITY.md, VISUAL-GUIDELINES.md, BRAND.md, BRAND.next.md, BRAND-GUIDELINES.md, BRAND-IDENTITY.md, material under docs/, and outputs supplied by other skills. If no guidelines exist, all existing workflows continue normally, including INIT for a new UI. Personal applications, open-source projects, websites, commercial products and organizations are equally supported; commercial branding is not required. Repeated styles and undocumented assets are observed evidence, not automatically approved identity rules.
 
-Brand definition stays separate from UI design: BRAND.md or equivalent owns identity, personality, positioning, values and tone; DESIGN.md owns the current UI system; DESIGN.next.md owns the UI proposal; UI-MIGRATION.md tracks scope, approvals and progress; source code remains the actual implementation. The skill references brand sources and translates their relevant principles into semantic tokens, typography hierarchy, components and interaction conventions. It does not automatically create, modify or replace brand identity documents or become a branding skill. See [brand guidelines guidance](references/brand-guidelines.md).
+Identity definition stays separate from UI design: IDENTITY.md or BRAND.md can describe approved product identity and visual language; IDENTITY.next.md or BRAND.next.md describe proposed identity changes; DESIGN.md owns the implemented UI system; DESIGN.next.md owns the UI proposal; UI-MIGRATION.md tracks UI scope, approvals and progress; source code remains the actual implementation. Document names do not establish approval or precedence. When multiple identity documents exist, the skill checks scope, status and applicability, reporting consequential conflicts instead of silently choosing one. A proposal's existence never makes it approved.
 
-| Mode | Brand integration when guidelines are available |
+The skill references identity sources and translates approved principles into semantic tokens, typography hierarchy, components and interaction conventions. It does not take responsibility for defining or redesigning identity. Existing brand personality, positioning, values and tone remain relevant when documented, without being required. See [visual identity and brand guidelines guidance](references/brand-guidelines.md); the existing reference filename is retained for compatibility.
+
+| Mode | Identity/brand integration when guidelines are available |
 |---|---|
-| AUDIT | Report evidence-backed brand deviations separately from ordinary UI inconsistencies, without changing code or brand documentation. |
-| INIT | Translate approved brand inputs into usable, accessible UI conventions; link the source. |
-| ENFORCE | Respect the applicable brand and design system while reusing tokens/components. |
+| AUDIT | Report evidence-backed identity deviations separately from ordinary UI inconsistencies, without changing code or identity documents/assets. |
+| INIT | Translate approved identity inputs into usable, accessible UI conventions; link the source. |
+| ENFORCE | Respect the applicable identity and design system while reusing tokens/components. |
 | REVIEW | Identify conflicting changes with evidence and concrete recommendations, distinguishing approved interpretations from accidental drift. |
-| SYNC | Check brand/design/code alignment and update authorized UI documentation; report brand discrepancies. |
-| REDESIGN | Explore new UI directions within the brand; handle a proposed brand refresh as a separate approval decision. |
+| SYNC | Check identity/design/code alignment and update authorized UI documentation; report identity discrepancies. |
+| REDESIGN | Explore new UI directions within the identity; keep identity refresh decisions separate from UI approval. |
 
-Conflicting brand rules, design documentation, code or external skill recommendations are reported with their scope and approval status. Neither brand nor design documents silently override the other. The skill proposes resolutions, waits for consequential decisions through ordinary chat and preserves all existing approval gates. Accessibility, security and functional defects must not be copied for stylistic consistency; report them and address only authorized scope.
+Conflicting identity/brand rules, design documentation, code or external skill recommendations are reported with their scope and approval status. IDENTITY.md and BRAND.md are equally valid sources; neither they nor design documents silently override another approved source. The skill proposes resolutions, waits for consequential decisions through ordinary chat and preserves all existing approval gates. Accessibility, security and functional defects must not be copied for stylistic consistency; report them and address only authorized scope.
 
-Branding, frontend design, accessibility and quality improvement skills can supply contextual input without becoming dependencies. Their recommendations do not automatically supersede approved project decisions, and no additional skill installation is required. Brand-refresh approval is separate from UI direction approval and implementation authorization; the existing previews, revision tracking, migration boundaries and cleanup/promotion gates remain in effect.
+Visual identity, branding, frontend design, accessibility and quality improvement skills can supply contextual input without becoming dependencies. This includes outputs supplied by the future independent `visual-identity` skill: identity exploration, logos, palettes, typography, iconography, graphic language, visual assets and identity documentation. UI Consistency consumes those outputs and their approval status; it does not create that skill, require it to be installed or assume its recommendations override approved decisions. Existing branding skills remain supported without additional installation.
+
+Identity direction approval, final identity approval, UI design direction approval and UI implementation authorization remain distinct. Selecting an identity direction does not finalize identity or approve UI changes. Before implementing UI that depends on a changed identity, the relevant identity inputs must have final approval, the UI direction must be approved and implementation must be authorized. Existing explicit approvals remain valid for the same inputs and scope; no new documentation or terminology is required. Identity documents and approved identity assets require separate explicit authorization to create, modify, promote or replace, even after final identity approval or UI migration completion. Existing previews, revision tracking, migration boundaries and cleanup/promotion gates remain in effect.
 
 New UI with approved brand documentation, using Codex:
 
@@ -118,10 +122,16 @@ Existing UI with brand and design rules, using Claude Code:
 /ui-consistency AUDIT the settings UI against the approved BRAND-GUIDELINES.md and DESIGN.md. Separate brand deviations from UI inconsistencies, report conflicting sources and make no code or brand-document changes.
 ```
 
-External brand exploration during redesign, using OpenCode:
+Personal project with visual identity guidance:
 
 ```text
-Use ui-consistency in REDESIGN mode for the dashboard. Treat the supplied branding-skill exploration as a draft, not approval. Keep alternatives within the current approved brand, label any refresh-dependent alternative as conditional, and obtain the separate brand and UI approvals before dependent implementation.
+$ui-consistency INIT the interface for my personal app using the approved docs/IDENTITY.md. Translate its visual language into UI conventions without defining commercial positioning or changing identity documents/assets.
+```
+
+External identity exploration during redesign, using OpenCode:
+
+```text
+Use ui-consistency in REDESIGN mode for the dashboard. Treat IDENTITY.next.md and the supplied visual-identity exploration as proposals, not approvals. Keep the approved identity as the baseline, label refresh-dependent alternatives as conditional, and track identity direction, final identity, UI direction and implementation approvals separately. Do not edit or promote identity documents/assets.
 ```
 
 ## Questions and feedback

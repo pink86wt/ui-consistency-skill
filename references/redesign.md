@@ -10,7 +10,7 @@ Record the functional baseline: business logic, features, routes, APIs, permissi
 
 ## Phase 2 — New design direction
 
-Use available [brand guidelines](brand-guidelines.md) as the creative foundation and distinguish UI redesign from brand redesign. Explore new UI directions within the approved identity. Identify proposed departures from the brand separately; consume any external brand exploration as contextual input, with explicit separate brand approval before dependent implementation. Keep the visual proposal, UI approval and migration workflow below intact even when a brand refresh is approved.
+Use available [visual identity and brand guidelines](brand-guidelines.md) as the creative foundation and distinguish UI redesign from identity or brand redesign. Explore new UI directions within the approved identity. Identify proposed identity departures separately; consume external identity/branding exploration as contextual input. Keep identity direction approval, final identity approval, UI design direction approval and implementation authorization distinct. Identity documents/assets require separate explicit authorization to create, modify, promote or replace; the visual proposal, UI approval and migration workflow below remain intact even when an identity refresh is approved.
 
 Gather product requirements, audience/platform needs, user preferences, accessibility targets and optional visual references. Ask about consequential missing choices; offer explicit assumptions for low-risk details. Do not block source analysis on missing screenshots or design-tool access.
 

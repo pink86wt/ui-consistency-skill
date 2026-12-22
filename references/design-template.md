@@ -10,7 +10,7 @@ For visual proposals, also record the current revision, selected or pending dire
 Apps/packages, intended users/platforms, visual principles, ownership, approval process.
 ## Sources of truth
 Theme/token files, shared component entrypoints, documentation/stories, tests; precedence and app overrides.
-When brand inputs exist, link their applicable scope, revision and approval status. Record only actionable UI interpretations and approved exceptions, not duplicated brand identity content. Distinguish UI direction approval from any separate brand decision.
+When visual identity or brand inputs exist, link their applicable scope, revision and approval status, including whether inputs are current or proposed. Record only actionable UI interpretations and approved exceptions, not duplicated identity content. Distinguish identity direction approval, final identity approval, UI design direction approval and implementation authorization.
 ## Foundations
 Semantic color roles and themes; typography hierarchy; spacing and density; borders, radius, elevation; icons and motion. Link canonical definitions and describe usage, not duplicate values.
 ## Layout and responsiveness

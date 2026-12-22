@@ -7,6 +7,20 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-22
+
+### Added
+
+- Explicit discovery of IDENTITY.md, IDENTITY.next.md, VISUAL-IDENTITY.md, VISUAL-GUIDELINES.md and BRAND.next.md alongside existing brand documents, alternative formats and visual assets.
+- Optional interoperability with outputs from the future independent visual-identity skill, retaining support for existing branding skills without dependencies.
+- Identity-specific approval guidance and examples for personal projects and proposed identity changes.
+
+### Changed
+
+- Extended the existing brand-guidelines reference and mode guidance to include visual identity for personal, open-source and commercial projects without assuming a commercial brand.
+- Identity sources are assessed by scope, approval status and applicability, without filename precedence; proposed documents are never approved by existence alone.
+- Identity direction approval, final identity approval, UI design direction approval and implementation authorization are explicitly distinct. Identity documents and approved identity assets require separate explicit authorization to create, modify, promote or replace.
+
 ## [1.2.0] - 2026-12-20
 
 ### Added

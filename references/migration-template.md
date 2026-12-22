@@ -27,7 +27,7 @@ Create UI-MIGRATION.md in the target project during REDESIGN planning; adapt thi
 - Direction approval: user approval reference, revision and scope, or pending.
 - Matching visual proposal paths (or supplied approved design), selected direction, and unresolved/deferred decisions. Preferences and feedback are not implementation authorization.
 - Implementation authorization and any phase limits.
-- When brand inputs exist: source links, approved brand scope/revision for legacy and target areas, and any separate brand-refresh approval or pending decision. Brand approval does not authorize UI implementation or advance migration phases.
+- When visual identity or brand inputs exist: source links, current/proposed status, applicable scope/revision for legacy and target areas, and any pending identity decision. Track identity direction approval and final identity approval separately from UI design direction approval and implementation authorization. Identity approval does not promote identity documents, authorize UI implementation or advance migration phases.
 - Additional approvals required for dependencies, behavior changes, cleanup and promotion.
 
 ## Functional baseline
