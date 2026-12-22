@@ -8,6 +8,8 @@ Perform a scoped read-only audit using [AUDIT](audit.md). Inventory screens, com
 
 Record the functional baseline: business logic, features, routes, APIs, permissions, forms, validation, navigation destinations and important state transitions. Identify relevant existing tests and unverified behavior. Separate visual concerns from business logic; redesigned navigation or interactions must preserve required destinations and workflows unless behavior changes are explicitly requested. Do not rewrite application code during this phase.
 
+Use the [shared artifact policy](artifacts.md) for the baseline, proposals, migration records and previews. Check the project’s existing locations and tracking preferences before creating files or directories.
+
 ## Phase 2 — New design direction
 
 Use available [visual identity and brand guidelines](brand-guidelines.md) as the creative foundation and distinguish UI redesign from identity or brand redesign. Explore new UI directions within the approved identity. Identify proposed identity departures separately; consume external identity/branding exploration as contextual input. Keep identity direction approval, final identity approval, UI design direction approval and implementation authorization distinct. Identity documents/assets require separate explicit authorization to create, modify, promote or replace; the visual proposal, UI approval and migration workflow below remain intact even when an identity refresh is approved.
@@ -31,7 +33,7 @@ Document the direction in the target project's DESIGN.next.md, adapting the desi
 
 Include an inventory linking existing components to reuse, adaptation or replacement decisions, with rationale and intended canonical paths. Resolve shared components that serve both legacy and target areas. If design documentation is absent, record observed legacy sources in the proposal rather than inventing approved legacy conventions. If DESIGN.next.md already exists, preserve unrelated proposals and check its approval/scope before revising it.
 
-Keep DESIGN.next.md synchronized with the current visual proposal: record a revision identifier, selected or pending alternative, preview paths, significant changes since the previous revision, unresolved decisions and approval status. Label preview artifacts with the same revision. Update the documentation and affected previews together during refinement; do not ask for approval of mismatched revisions. Preserve the exact revision/scope associated with any existing approval; a newer draft does not supersede that approved baseline without the required approval.
+Apply the [shared revision and retention guidance](artifacts.md#keep-active-work-discoverable). Record the selected or pending alternative, significant changes since the previous revision and unresolved decisions. Present matching documentation and preview revisions for approval.
 
 ## Phase 4 — Approval
 

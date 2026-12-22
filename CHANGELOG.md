@@ -7,6 +7,18 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-22
+
+### Added
+
+- Shared guidance for project-local artifact storage, artifact classes, external storage exceptions and adaptable directory layouts.
+- Independent Git tracking choices, approval requirements for ignore-file edits and checks for tracked files that match proposed rules.
+- Guidance for discovering active artifacts in later sessions, keeping proposal revisions aligned, verifying preview relocation and coordinating storage with `visual-identity`.
+
+### Changed
+
+- Wired the shared artifact policy into audit output, redesign, migration records and optional preview tooling. Existing mode permissions and implementation, cleanup and promotion approvals still apply.
+
 ## [1.2.1] - 2026-12-22
 
 ### Added

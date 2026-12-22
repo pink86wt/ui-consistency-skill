@@ -2,14 +2,15 @@
 name: ui-consistency
 description: Maintain project-specific UI consistency across developers and coding agents. Use for creating or modifying screens, components, layouts, styles, themes, interaction states, responsive behavior, accessibility, or reviewing frontend diffs; auditing existing design conventions; initializing a design system in a new project; synchronizing design documentation after approved changes; or an explicitly requested partial or complete redesign of an existing UI. Adapt to web, mobile and desktop frameworks without imposing a visual style or component library. Reuse existing primitives and tokens, identify evidence-backed inconsistencies, and validate changes using available project tooling. Consume visual identity and brand guidelines as UI input, not to define product identity. Do not use for identity/branding-only or unrelated backend-only work.
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
 ---
 # UI consistency
 
 Use this skill with Codex, Claude Code or OpenCode. See [installation and invocation](README.md) for each agent. These agents share the same workflows and constraints; `agents/openai.yaml` provides optional OpenAI-specific UI metadata, not a requirement for other agents.
 
 ## Defaults
-- Audit: report only; never refactor application code during audit.
+- Audit defaults to a report in chat. Write artifacts only when explicitly authorized. Keep application code read-only during audit.
+- Store authorized artifacts in the target project by default. Follow the [artifact storage, lifecycle and version-control policy](references/artifacts.md) when locating, writing, reviewing retention or relocating artifacts. Storage and Git preferences grant no write permissions.
 - Visual inspection: optional; use existing browser, simulator, screenshots or stories when available and authorized. Never require new tools or claim visual verification without performing it.
 - AGENTS.md and CLAUDE.md integration: propose a patch, never create or modify either instruction file without explicit approval for that integration. In AUDIT, keep integration proposals in the response only.
 - No required dependencies, connectors, network access or framework. Keep project-specific decisions in the repository, not this skill.
@@ -30,6 +31,8 @@ Use this skill with Codex, Claude Code or OpenCode. See [installation and invoca
 | REVIEW | Review changes without editing | [review](references/review.md) |
 | SYNC | Update docs for approved design evolution | [sync](references/sync.md) |
 | REDESIGN | Explicitly requested partial or complete redesign of an existing UI | [redesign](references/redesign.md) |
+
+When resuming redesign or migration work, check the project’s established documentation paths and recorded artifact locations, including ignored files accessible in the local workspace. Confirm the active proposal revision and approval scope before proceeding.
 
 Do not select REDESIGN for ordinary frontend development or minor UI improvements. A redesign request permits investigation and a proposal, not UI implementation before design approval.
 

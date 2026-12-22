@@ -1,12 +1,12 @@
 # ui-consistency
 
-Version 1.2.1. A reusable, framework-agnostic skill for Codex, Claude Code and OpenCode that maintains a project's own design conventions, consumes optional visual identity and brand guidelines, and supports explicitly requested UI redesigns. No mandatory dependencies or framework-specific setup.
+Version 1.2.2. A reusable, framework-agnostic skill for Codex, Claude Code and OpenCode that maintains a project's own design conventions, consumes optional visual identity and brand guidelines, and supports explicitly requested UI redesigns. No mandatory dependencies or framework-specific setup.
 
 ## Modes
 
 | Mode | Purpose |
 |---|---|
-| AUDIT | Report existing inconsistencies; never change application code. |
+| AUDIT | Report existing inconsistencies in chat by default. File output requires explicit authorization. |
 | INIT | Establish a design system for a new UI. |
 | ENFORCE | Preserve conventions while implementing UI changes. |
 | REVIEW | Report inconsistencies in a diff without editing files. |
@@ -153,7 +153,15 @@ The [REDESIGN workflow](references/redesign.md) has six phases:
 5. Prepare UI-MIGRATION.md and migrate in manageable phases, prioritizing scoped shared tokens, foundational components and layouts before screens. Track boundaries, validation, temporary coexistence and remaining work.
 6. Validate against the approved design system and functional baseline. Obtain approval for obsolete component/style removal and, after agreed completion, promotion of DESIGN.next.md to DESIGN.md.
 
-These documents belong to each target project, not the reusable skill repository. Use the [migration rules and template](references/migration-template.md) for UI-MIGRATION.md. Partial redesigns explicitly retain unaffected legacy areas; their conventions must survive promotion. Once promoted, DESIGN.md guides subsequent ENFORCE and REVIEW work.
+Use the [migration rules and template](references/migration-template.md) for UI-MIGRATION.md. Partial redesigns explicitly retain unaffected legacy areas; their conventions must survive promotion. Once promoted, DESIGN.md guides subsequent ENFORCE and REVIEW work.
+
+### Artifact storage and version control
+
+Authorized reports, documentation, previews and other artifacts are stored in the target project by default, using its existing documentation and directory conventions. Exploratory work stays separate from production code. External storage is reserved for explicit requests, actual write restrictions or authorized external design workflows. The agent reports the reason, exact location and any feasible relocation into the project.
+
+Git tracking is a separate choice. Permanent design documentation is generally a good candidate for tracking. Active migration documents stay available throughout the work, whether tracked or local-only. Exploratory previews default to local-only while supporting versioned previews when the project prefers them. Ignored documentation remains usable locally and needs a separate way to reach collaborators or other machines. The skill can propose ignore rules and flag tracked matches. Editing ignore files requires explicit approval, and Git mutations remain the user’s responsibility.
+
+The [artifact policy](references/artifacts.md) includes an adaptable directory example, retention and relocation steps, and guidance for sharing preview locations with `visual-identity` while preserving document and asset ownership.
 
 ### Visual proposals before implementation
 

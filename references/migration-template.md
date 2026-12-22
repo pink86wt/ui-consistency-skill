@@ -15,7 +15,7 @@ AUDIT and REVIEW read migration records without changing them. ENFORCE updates p
 
 ## Template
 
-Create UI-MIGRATION.md in the target project during REDESIGN planning; adapt this outline and omit irrelevant fields. Do not invent approvals, evidence, owners or dates. This template is not itself a project migration record.
+Use the [shared artifact policy](artifacts.md) to locate or create the project’s UI-MIGRATION.md during REDESIGN planning. Adapt this outline to the project and omit irrelevant fields. Record actual approvals, evidence, owners and dates.
 
 ```md
 # UI migration
@@ -25,12 +25,13 @@ Create UI-MIGRATION.md in the target project during REDESIGN planning; adapt thi
 - Explicitly retained legacy areas and excluded work.
 - Current DESIGN.md (or equivalent) and DESIGN.next.md paths and proposal revision.
 - Direction approval: user approval reference, revision and scope, or pending.
-- Matching visual proposal paths (or supplied approved design), selected direction, and unresolved/deferred decisions. Preferences and feedback are not implementation authorization.
+- Matching visual proposal paths (or supplied approved design), local-only or external availability where relevant, selected direction, and unresolved/deferred decisions. Preferences and feedback are not implementation authorization.
 - Implementation authorization and any phase limits.
 - When visual identity or brand inputs exist: source links, current/proposed status, applicable scope/revision for legacy and target areas, and any pending identity decision. Track identity direction approval and final identity approval separately from UI design direction approval and implementation authorization. Identity approval does not promote identity documents, authorize UI implementation or advance migration phases.
 - Additional approvals required for dependencies, behavior changes, cleanup and promotion.
 
 ## Functional baseline
+- Path to the separate baseline, if used.
 - Business logic, features, routes, API contracts, permissions and workflows to preserve.
 - Relevant existing tests, representative flows and evidence paths.
 - Explicitly requested behavior changes, if any; unknowns and risks.
